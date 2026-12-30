@@ -4,27 +4,30 @@
 <meta name="claude:search" content="Interaktive Projektseite über eine selbst gebaute Alltags-App. Ein nachgebautes Handy zeigt einen erfundenen Tag, ein Regler läuft als Sonne um das Gerät. Darunter: Rezept mit Vorrat und Einkaufsliste zum Ausprobieren, zwölf Designs als Karussell und ein Wochenplan zum Ziehen.">
 <meta name="description" content="Aufgaben, Essen, Einkauf und Training in einer App. Zum Ausprobieren mit erfundenen Beispielen.">
 <meta name="theme-color" content="#0c0c0e">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Geht das?"><meta property="og:locale" content="de_DE"><meta property="og:title" content="Lebens-App: ein ganzer Tag"><meta property="og:description" content="Aufgaben, Essen, Einkauf und Training in einer App. Zieh die Sonne um das Handy.">
+<meta property="og:url" content="https://dertypderdaist.github.io/geht-das/projekte/lebens-app/"><meta property="og:image" content="https://dertypderdaist.github.io/geht-das/projekte/lebens-app/vorschau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Handys zeigen die App von morgens bis abends"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='2' width='16' height='28' rx='4' fill='%23e10613'/%3E%3Cpath d='M12 16l3 3 6-7' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../unterseite.css"><link rel="stylesheet" href="stil.css"></head><body>
 <a class="sprung" href="#rezept">Zum Ausprobieren springen</a>
-<header id="kopf"><a href="../../index.html"><svg viewBox="-16 -16 32 32" aria-hidden="true"><path d="M0-13.6 2.6-13.4 3.3-9.9 5.8-8.6 8.8-10.6 11.1-7.9 9.3-4.8 10.2-2.1 13.6-1.2 13.4 2.6 9.9 3.3 8.6 5.8 10.6 8.8 7.9 11.1 4.8 9.3 2.1 10.2 1.2 13.6-2.6 13.4-3.3 9.9-5.8 8.6-8.8 10.6-11.1 7.9-9.3 4.8-10.2 2.1-13.6 1.2-13.4-2.6-9.9-3.3-8.6-5.8-10.6-8.8-7.9-11.1-4.8-9.3-2.1-10.2-1.2-13.6ZM5.4 0A5.4 5.4 0 1 0-5.4 0 5.4 5.4 0 1 0 5.4 0Z"/></svg>Geht das?</a><a href="../../index.html#projekt-lebens-app">Zurück</a></header>
+<header id="kopf"><a class="zurueck" href="../../index.html#projekt-lebens-app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Zurück</a><a href="../../index.html"><svg viewBox="-16 -16 32 32" aria-hidden="true"><path d="M0-13.6 2.6-13.4 3.3-9.9 5.8-8.6 8.8-10.6 11.1-7.9 9.3-4.8 10.2-2.1 13.6-1.2 13.4 2.6 9.9 3.3 8.6 5.8 10.6 8.8 7.9 11.1 4.8 9.3 2.1 10.2 1.2 13.6-2.6 13.4-3.3 9.9-5.8 8.6-8.8 10.6-11.1 7.9-9.3 4.8-10.2 2.1-13.6 1.2-13.4-2.6-9.9-3.3-8.6-5.8-10.6-8.8-7.9-11.1-4.8-9.3-2.1-10.2-1.2-13.6ZM5.4 0A5.4 5.4 0 1 0-5.4 0 5.4 5.4 0 1 0 5.4 0Z"/></svg>Geht das?</a></header>
 
 <main>
 <section id="tag"><div class="worte"><h1>Ein ganzer Tag in einer App.</h1><p>Zieh die Sonne um das Handy und schau, womit die Lebens-App gerade hilft.</p><div class="moment"><b id="zeit">6:45</b><h2 id="wann">Alles auf einen Blick</h2><p id="was"></p></div><button id="lauf" type="button">Tag abspielen</button></div>
 <div class="schau" id="schau"><div class="schein" id="schein"></div><svg id="bahn" aria-hidden="true"></svg><div class="handy" id="handy"><div class="glas"></div></div><div id="knopf" role="slider" tabindex="0" aria-label="Uhrzeit" aria-valuemin="0" aria-valuemax="24"></div></div></section>
 
 <section class="ab hell" id="rezept"><div class="kopfzeile"><h2>Ein Rezept füllt die Einkaufsliste.</h2><p>Lade mehr Leute ein. Die App rechnet die Mengen hoch, schaut in den Vorrat und schreibt nur auf, was wirklich fehlt.</p></div>
-<div class="fluss"><div class="spalte rez"><h3 id="rezeptname"></h3><div id="bild"></div><div class="rez" style="padding:0"><div class="tasten" id="rezepte" role="group" aria-label="Rezept"></div><label class="regler"><span>Es essen mit <output id="o-personen"></output></span><input type="range" id="personen" min="1" max="8" step="1" value="4"></label></div></div>
+<div class="fluss"><div class="spalte rez"><h3 id="rezeptname"></h3><div id="bild"></div><div class="rez" style="padding:0"><div class="tasten" id="rezepte" role="group" aria-label="Rezept"></div><label class="regler" for="personen"><span>Es essen mit <output id="o-personen"></output></span><input type="range" id="personen" min="1" max="8" step="1" value="4"></label></div></div>
 <div class="spalte"><h3>Aus dem Vorrat</h3><div id="vorrat"></div></div><div class="spalte"><h3>Einkaufsliste</h3><div id="einkauf"></div></div></div><p class="beispiel" id="fazit" aria-live="polite" style="margin-top:20px"></p></section>
 
 <section class="ab dunkel" id="kleider"><div class="kopfzeile"><h2>Dieselbe App, zwölf Kleider.</h2><p>Wisch durch die Reihe oder tipp auf eine Farbe. Farben und Karten wechseln, die Bedienung bleibt gleich.</p></div>
 <div class="karussell" id="karussell"></div><p class="kleidname" id="kleidname" aria-live="polite"></p><div class="proben" id="proben" role="group" aria-label="Design wählen"></div></section>
 
-<section class="ab" id="woche"><div class="kopfzeile"><h2>Ziehen, loslassen, geplant.</h2><p>Aufgaben ohne Termin warten oben. Zieh sie auf einen Tag. Rot ist wichtig und eilig.</p></div>
+<section class="ab" id="woche"><div class="kopfzeile"><h2>Ziehen, loslassen, geplant.</h2><p>Aufgaben ohne Termin warten oben. Zieh sie auf einen Tag, oder tipp erst die Aufgabe an und dann den Tag. Rot ist wichtig und eilig.</p></div>
 <div class="vorhaben" id="vorhaben"></div><div class="tage" id="tage"></div><p id="wochenhinweis" aria-live="polite"></p></section>
 
-<section class="ab dunkel" id="schluss"><h2>Sie läuft, jeden Tag.</h2><p>Die App ist selbst gebaut und wird im Alltag benutzt. Diese Seite ist ein Nachbau zum Ausprobieren: Alle Aufgaben, Rezepte und Zahlen sind erfunden.</p><div class="reihe"><a class="knopf" href="../../index.html#projekt-lebens-app">Alle Projekte</a><a class="knopf hohl" href="#tag">Noch einmal von vorn</a></div></section>
+<section class="ab dunkel" id="schluss"><h2>Sie läuft, jeden Tag.</h2><p>Die App ist selbst gebaut und wird im Alltag benutzt. Diese Seite ist ein Nachbau zum Ausprobieren: Alle Aufgaben, Rezepte und Zahlen sind erfunden.</p><div class="reihe"><a class="knopf" id="weiter" hidden>Nächstes Projekt: <span></span></a><a class="knopf hohl" href="../../index.html#projekte">Alle Projekte</a><a class="knopf hohl" href="#tag">Noch einmal von vorn</a></div></section>
 </main>
 <footer>Privates Hobbyprojekt. Nichts, was du hier antippst, wird gespeichert oder verschickt.</footer>
-<script src="handy.js"></script><script src="seite.js"></script>
+<script src="handy.js"></script><script src="seite.js"></script><script src="../../projekte.js"></script><script src="../../weiter.js"></script>
 </body></html>
