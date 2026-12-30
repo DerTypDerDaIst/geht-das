@@ -53,7 +53,7 @@ const PROJEKTE = [
     ],
     offen: 'Seilwege und Kräfte sind angenommen, nicht am Auto gemessen.',
     bild: 'projekte/schalthebel/bild.webp',
-    bildtext: '3D-Modell des Schalthebels, schräg gezeigt: schwarzer Griff mit rotem Knopf, heller Rahmen mit bunten Schaltteilen, zwei Seile',
+    bildtext: 'Zerlegter Schalthebel als 3D-Modell: links der schwarze Griff mit rotem Knopf, rechts daneben schweben die weißen und grauen Teile',
     seite: 'projekte/schalthebel/index.html',
   },
   {
