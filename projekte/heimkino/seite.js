@@ -15,7 +15,7 @@ const waehle = i => { if (i === film) return; druecke(regal.children, regal.chil
 const film_ = jetzt => { const d = letzte ? Math.min(0.05, (jetzt - letzte) / 1000) : 0; letzte = jetzt; if (laeuft && sichtbar) { zeit += d; male(); requestAnimationFrame(film_); } else tickt = false; }, starte = () => { if (!tickt && laeuft && sichtbar) { tickt = true; letzte = 0; requestAnimationFrame(film_); } };
 $('filmname').textContent = FILME[0][0]; male(); starte(); new IntersectionObserver(e => { sichtbar = e[0].isIntersecting; starte(); }).observe($('saal'));
 for (const b of $('sprache').children) b.onclick = () => { sprache = +b.dataset.u; $('untertitel').lang = sprache === 1 ? 'en' : 'de'; druecke($('sprache').children, b); male(); };
-const halte = () => { $('stopp').textContent = laeuft ? 'Pause' : 'Weiter'; $('stopp').setAttribute('aria-pressed', !laeuft); }; $('stopp').onclick = () => { laeuft = !laeuft; halte(); starte(); }; halte();
+const halte = () => { $('stopp').textContent = laeuft ? 'Pause' : 'Weiter'; }; $('stopp').onclick = () => { laeuft = !laeuft; halte(); starte(); }; halte();
 
 /* ---- Intro-Finder: Lautstärke zweier Folgen, zwei Werte je Sekunde. Das Intro steckt in beiden an verschiedenen Stellen ---- */
 const N = 480, INTRO = 90, WO = [80, 186], FENSTER = 44; // Folge 1: Intro ab 0:40, Folge 2: ab 1:33, Länge 45 Sekunden
