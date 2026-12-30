@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geht das?</title>
+<meta name="claude:search" content="Persönliche Website für Bastel- und Technikprojekte. Ein roter 3D-Roboterarm führt beim Scrollen von der Zeichnung zum fertigen Teil, darunter stehen alle Projekte als aufklappbare Liste, jedes mit eigener Unterseite. Dazu zwei Versuche zum Mitmachen: ein Arm, der Zeichnungen nachmalt, und ein Planetengetriebe zum Drehen. Portfolio, Projektseite.">
+<meta name="description" content="Verrückte Ideen, ausgerechnet, gezeichnet und gebaut. Zum Anschauen und Ausprobieren.">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Ccircle r='9' fill='none' stroke='%23e10613' stroke-width='5'/%3E%3Cg stroke='%23e10613' stroke-width='5'%3E%3Cpath d='M0-15V15M-15 0H15M-10.6-10.6 10.6 10.6M-10.6 10.6 10.6-10.6' stroke-dasharray='5 20'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="sprung" href="#projekte">Direkt zu den Projekten</a>
+
+<header id="kopf">
+  <a class="logo" href="#top"><svg viewBox="-20 -20 40 40" aria-hidden="true"><path id="logorad"/></svg>Geht das?</a>
+  <button id="menue" type="button" aria-expanded="false" aria-controls="ziele">Menü</button>
+  <nav id="ziele" aria-label="Seite"><a href="#projekte">Projekte</a><a href="#ausprobieren">Ausprobieren</a></nav>
+</header>
+
+<main id="top">
+<section id="fahrt" aria-label="Von der Idee zum Projekt">
+  <div id="buehne">
+    <div id="hellseite"></div>
+    <div id="leinwand"></div>
+    <div id="teiler" role="slider" tabindex="0" aria-label="Grenze zwischen Zeichnung und 3D-Modell" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="knauf"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 12 7 20l8 8M25 12l8 8-8 8"/></svg></span></div>
+    <button id="griff" type="button" aria-label="Kugel bewegen, auch mit den Pfeiltasten"></button>
+    <div class="marke" id="m-dreh"><span>Drehung <b></b></span></div>
+    <div class="marke" id="m-schulter"><span>Schulter <b></b></span></div>
+    <div class="marke" id="m-ellbogen"><span>Ellbogen <b></b></span></div>
+    <div class="marke" id="m-hand"><span>Hand <b></b></span></div>
+    <div class="marke rot" id="m-traeger"><span>Träger <b></b></span></div>
+    <div class="marke" id="m-sonne"><span><i>Rad in der </i>Mitte <b></b></span></div>
+    <div class="marke" id="m-planet"><span>Drei Räder drumherum</span></div>
+    <div class="marke" id="m-ring"><span>Außenring steht still</span></div>
+  </div>
+  <div id="schritte">
+    <div class="schritt" id="s0"><div class="halt"><div class="text">
+      <h1><span class="zweifarb">Verrückte Idee.</span> <span class="zweifarb">Echte Technik.</span></h1>
+      <div class="unten"><p class="zweifarb">Hier zeige ich, was ich mir ausdenke, ausrechne und baue.</p><a class="knopf" href="#projekte">Projekte ansehen</a></div>
+      <p class="tipp zweifarb"><span class="mitmaus">Beweg die Maus, der Arm folgt dir.</span><span class="mitfinger">Tipp irgendwohin, der Arm folgt dir.</span></p>
+    </div></div></div>
+    <div class="schritt" id="s1"><div class="halt"><div class="text">
+      <h2 class="zweifarb">Am Anfang ist es nur ein Strich.</h2>
+      <p class="zweifarb">Scroll weiter, dann bekommt die Zeichnung Farbe, Metall und Gewicht.</p>
+    </div></div></div>
+    <div class="schritt" id="s2"><div class="halt"><div class="text">
+      <h2>Dann wird gerechnet.</h2>
+      <p>Zieh an der weißen Kugel. Der Arm rechnet sofort aus, wie weit sich jedes Gelenk drehen muss.</p>
+      <p class="grenze" id="grenze">Weiter kommt er nicht.</p>
+    </div></div></div>
+    <div class="schritt" id="s3"><div class="halt"><div class="text">
+      <h2>Dann wird zerlegt.</h2>
+      <p>Dreht sich das Rad in der Mitte viermal, dreht sich der rote Träger einmal. Dafür ist er bis zu viermal so stark.</p>
+      <p class="leise">Wisch zur Seite, um das Getriebe zu drehen.</p>
+    </div></div></div>
+    <div class="schritt" id="s4"><div class="halt"><div class="text">
+      <h2>Und dann kommt es hierher.</h2>
+      <div id="schau"><p class="schau-name" id="schau-name"></p><p id="schau-kurz"></p><a class="knopf hohl" id="schau-link" href="#projekte">Aufklappen</a></div>
+    </div></div></div>
+  </div>
+</section>
+
+<section class="ab" id="projekte">
+  <div class="kopfzeile"><h2>Alle Projekte.</h2><p>Tipp ein Projekt an, dann klappt es auf. Die vier Striche zeigen, wie weit es wirklich ist: Idee, gerechnet, als 3D-Modell fertig oder es läuft.</p></div>
+  <div class="filter" id="filter-stand" role="group" aria-label="Nach Stand filtern"></div>
+  <div class="filter" id="filter-thema" role="group" aria-label="Nach Thema filtern" hidden></div>
+  <div id="liste"></div>
+  <p class="leer" id="keine" hidden>Dazu gibt es noch nichts.</p>
+  <p class="fussnote">Jedes Projekt bekommt sein eigenes Zeichen: die Kurve, die ein Stift in einem rollenden Zahnrad malt.</p>
+  <noscript><p class="leer">Für diese Seite muss JavaScript eingeschaltet sein.</p></noscript>
+</section>
+
+<section class="ab hell" id="ausprobieren">
+  <div class="kopfzeile"><h2>Jetzt du.</h2><p>Zwei kleine Versuche. Kaputtgehen kann nichts.</p></div>
+
+  <div class="versuch">
+    <div class="worte">
+      <h3>Mal etwas. Der Arm malt es nach.</h3>
+      <p>Ein Arm kennt kein Bild. Er kennt nur die Winkel seiner zwei Motoren. Die Kurven unten zeigen, was dein Bild für ihn ist.</p>
+      <div class="tasten" id="vorlagen"><button type="button" data-v="stern">Stern</button><button type="button" data-v="herz">Herz</button><button type="button" data-v="blitz">Blitz</button></div>
+    </div>
+    <div class="feld">
+      <svg id="malen" viewBox="0 0 600 420" role="img" aria-label="Zeichenfläche mit einem Arm aus zwei Gliedern"></svg>
+      <svg id="motoren" viewBox="0 0 600 130" role="img" aria-label="Winkel der zwei Motoren über die Zeit"></svg>
+      <p class="messwert" id="malwert" aria-live="polite">Mal mit Finger oder Maus hier rein.</p>
+    </div>
+  </div>
+
+  <div class="versuch umgekehrt">
+    <div class="worte">
+      <h3>Dreh das Getriebe.</h3>
+      <p>Drei Teile, ein Trick: Je nachdem, was du festhältst, kommt etwas anderes heraus.</p>
+      <div class="tasten" id="fest" role="group" aria-label="Was wird festgehalten"><button type="button" data-f="ring" aria-pressed="true">Außenring festhalten</button><button type="button" data-f="traeger" aria-pressed="false">Träger festhalten</button></div>
+      <dl class="paar"><div><dt id="rein">0,00</dt><dd>Umdrehungen in der Mitte</dd></div><div><dt id="raus">0,00</dt><dd id="raus-was">Umdrehungen am roten Träger</dd></div></dl>
+      <p class="messwert" id="getriebewert"></p>
+    </div>
+    <div class="feld rund"><svg id="rad" viewBox="-226 -226 452 452" role="slider" tabindex="0" aria-label="Getriebe drehen, auch mit den Pfeiltasten" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"></svg></div>
+  </div>
+</section>
+
+<section class="ab dunkel" id="schluss">
+  <svg id="grossrad" viewBox="-420 -420 840 840" aria-hidden="true"><path/></svg>
+  <h2>Die nächste Idee kommt bestimmt.</h2>
+  <div class="reihe"><a class="knopf" href="#projekte">Zu den Projekten</a><a class="knopf hohl" href="#top">Nochmal von vorn</a><a class="knopf hohl" id="github" hidden>Auf GitHub ansehen</a></div>
+</section>
+</main>
+
+<footer><p>Private Hobbyprojekte ohne Verbindung zu Firmen, Rennteams oder Verbänden. Zahlen sind, wenn nicht anders gesagt, eigene Rechnungen und Schätzungen.</p><p>Keine Cookies, keine Werbung, nichts wird von fremden Servern geladen.</p></footer>
+
+<script defer src="projekte.js"></script>
+<script defer src="zahnrad.js"></script>
+<script defer src="liste.js"></script>
+<script defer src="rahmen.js"></script>
+<script defer src="versuche.js"></script>
+<script defer src="three.min.js"></script>
+<script defer src="arm.js"></script>
+<script defer src="fahrt.js"></script>
+</body>
+</html>
