@@ -1,0 +1,24 @@
+canvas { display: block; }
+#zimmer { position: relative; height: calc(100vh - 58px); height: calc(100svh - 58px); min-height: 560px; overflow: hidden; background: #dcdad6; }
+#buehne { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; } #buehne.fuehrt { cursor: none; }
+.worte { position: absolute; left: var(--seite); top: clamp(28px, 7vh, 72px); width: min(35vw, 480px); display: grid; gap: 18px; pointer-events: none; } .worte p { font-size: 19px; max-width: 30ch; } .worte h1 { font-size: clamp(38px, 4.9vw, 76px); }
+.tafel { position: absolute; left: var(--seite); bottom: clamp(24px, 5vh, 48px); display: grid; gap: 16px; justify-items: start; } .stand { display: flex; align-items: baseline; gap: 12px; font-weight: 650; } #prozent { font-size: clamp(44px, 5vw, 76px); font-weight: 800; font-stretch: 110%; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.tafel .tasten button { background: rgba(255, 255, 255, .72); padding: 0 16px; } .tafel .tasten button[aria-pressed=true] { background: var(--ink); } .tafel .tasten .fertig::after { content: ' ✓'; } .staubneu { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+
+.labor, .kipp { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; } .schnitt, .labor .pult { border-radius: 16px; background: #fff; overflow: hidden; min-width: 0; } .schnitt { position: relative; min-height: 440px; } #schnitt { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pult { display: grid; gap: 20px; align-content: start; } .labor .pult { padding: 24px; } #kopftext { min-height: 3.1em; } #windtext { min-height: 3.1em; font-weight: 600; }
+.balken { display: grid; gap: 12px; } .balken div { display: grid; grid-template-columns: 60px 1fr; align-items: center; } .balken dt { font-weight: 650; } .balken dd { position: relative; display: grid; grid-template-columns: 1fr 58px; align-items: center; } .balken i { height: 14px; border-radius: 7px; background: linear-gradient(90deg, var(--rot) var(--p, 0%), #e6e7ea 0); } .balken b { text-align: right; font-variant-numeric: tabular-nums; }
+
+.kleben { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 340px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center; } .lupe svg { width: 100%; display: block; } #punkte { width: 100%; aspect-ratio: 1; } .kornwert { display: grid; gap: 18px; } #fach { font-size: clamp(64px, 8vw, 124px); font-weight: 800; font-stretch: 112%; letter-spacing: -.035em; line-height: .9; font-variant-numeric: tabular-nums; } #korntext { max-width: 36ch; min-height: 4.7em; color: #d3d5da; }
+
+.kipp { align-items: center; gap: clamp(24px, 4vw, 64px); } #kippbild { width: 100%; display: block; overflow: visible; } .titelchen { color: var(--leise); } #sicher { display: block; font-size: clamp(60px, 7vw, 108px); font-weight: 800; font-stretch: 112%; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; } #kipptext { min-height: 1.6em; font-weight: 600; }
+
+.zwei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; margin-top: clamp(36px, 5vw, 64px); } .zwei > div { border-top: 2px solid var(--ink); padding-top: 18px; display: grid; gap: 14px; align-content: start; } .zwei li { padding: 9px 0; border-bottom: 1px solid var(--linie); } .zwei li:last-child { border: 0; }
+#ehrlich .zahlenreihe dt { font-size: clamp(28px, 2.9vw, 42px); }
+
+@media (max-width: 1000px) { .kleben { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .kornwert { grid-column: 1 / -1; } .zwei { grid-template-columns: 1fr; } }
+@media (max-width: 899px) {
+  #zimmer { height: auto; min-height: 0; display: flex; flex-direction: column; background: var(--papier); } .worte { position: static; width: auto; padding: 26px 20px 20px; gap: 12px; order: 0; } .worte p { font-size: 17px; max-width: none; } #buehne { position: static; order: 1; height: min(58svh, 460px); } .tafel { position: static; order: 2; padding: 20px 20px 34px; } .tafel .tasten { gap: 8px; }
+  .labor, .kipp { grid-template-columns: 1fr; } .schnitt { min-height: 320px; }
+}
+@media (max-width: 599px) { .kleben { gap: 24px 18px; } }
