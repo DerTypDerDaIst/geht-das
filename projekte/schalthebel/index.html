@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schalthebel zum Durchschalten</title>
+<meta name="claude:search" content="Interaktives 3D-Modell eines gedruckten Schalthebels mit H-Schaltung und sequenzieller Schaltung. Man tippt auf einen Gang wie H1 oder S3 und sieht, wie Hebel, Schaltscheibe, Bolzen, Klinken und Seile sich Schritt für Schritt bewegen. Heller Grund, schwarze Teile, rote Bedienelemente.">
+<meta name="description" content="Schalthebel mit H-Schaltung und sequenzieller Schaltung als 3D-Modell zum Durchschalten.">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Ccircle r='9' fill='none' stroke='%23e10613' stroke-width='5'/%3E%3Cg stroke='%23e10613' stroke-width='5'%3E%3Cpath d='M0-15V15M-15 0H15M-10.6-10.6 10.6 10.6M-10.6 10.6 10.6-10.6' stroke-dasharray='5 20'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(../../archivo.woff2) format('woff2');font-weight:400 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--bg:#f4f4f5;--ink:#0c0c0e;--rot:#e10613;--p:#0c0c0e}
+header{position:sticky;top:0;z-index:5;height:58px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;background:var(--p);color:#fff}header a{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-weight:700;text-decoration:none}header a:first-child{font-weight:800;font-stretch:110%}header a:hover{text-decoration:underline;text-underline-offset:5px}header svg{width:28px;height:28px;fill:currentColor}a:focus-visible,canvas:focus-visible{outline:3px solid var(--rot);outline-offset:-3px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:450 16px/1.45 Archivo,"Segoe UI",sans-serif;color-scheme:light;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:calc(100vh - 58px)}
+#bild{height:calc(100vh - 58px);position:sticky;top:58px;touch-action:pan-y}
+canvas{display:block;width:100%;height:100%}
+#text{position:absolute;left:20px;right:20px;top:18px;pointer-events:none}
+#modus{display:inline-block;font-style:normal;font-weight:700;font-size:24px;line-height:1.2;color:#fff;background:#1f63c0;padding:5px 14px;border-radius:6px;margin-bottom:6px}section.aktiv h2{color:var(--m)}section.aktiv button.an{background:var(--k)}
+#text b{display:block;font-size:56px;font-weight:800;font-stretch:114%;letter-spacing:-.02em;line-height:1.05}#text span{display:block;max-width:19ch;margin-top:6px;font-size:19px;line-height:1.3}
+aside{background:var(--p);color:#fff;padding:24px 22px 32px;display:grid;gap:20px;align-content:start}
+h1{font-size:30px;font-weight:800;font-stretch:110%;letter-spacing:-.014em;line-height:1.05;margin:0}h2{font-size:18px;margin:0 0 8px}p{margin:0}
+button{font:700 17px Archivo,"Segoe UI",sans-serif;color:#fff;background:#2f3137;border:0;border-radius:6px;min-height:48px;cursor:pointer}
+button:hover{background:#4a4a52}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.an{background:var(--rot)}button.dran{box-shadow:inset 0 0 0 3px var(--rot)}
+#h{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#s,#m{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}#s button,#m button{font-size:16px;padding:0}
+.reihe{display:flex;flex-wrap:wrap;gap:6px}.reihe button{flex:1 1 96px;font-size:16px}
+.zwei button{flex-basis:140px}label{display:grid;gap:4px}input[type=range]{width:100%;accent-color:var(--rot);height:28px}
+small{font-size:14px;color:#c9c7c3}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#bild{height:52vh;z-index:1;background:var(--bg)}#text{top:10px;left:14px}#text b{font-size:36px}#modus{font-size:18px;padding:3px 10px;margin-bottom:2px}#text span{font-size:16px;max-width:8.4em}aside{padding:18px 16px 28px}}
+</style></head><body>
+<header><a href="../../index.html"><svg viewBox="-16 -16 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M0-13.6 2.6-13.4 3.3-9.9 5.8-8.6 8.8-10.6 11.1-7.9 9.3-4.8 10.2-2.1 13.6-1.2 13.4 2.6 9.9 3.3 8.6 5.8 10.6 8.8 7.9 11.1 4.8 9.3 2.1 10.2 1.2 13.6-2.6 13.4-3.3 9.9-5.8 8.6-8.8 10.6-11.1 7.9-9.3 4.8-10.2 2.1-13.6 1.2-13.4-2.6-9.9-3.3-8.6-5.8-10.6-8.8-7.9-11.1-4.8-9.3-2.1-10.2-1.2-13.6ZM5.4 0A5.4 5.4 0 1 0-5.4 0 5.4 5.4 0 1 0 5.4 0Z"/></svg>Geht das?</a><a href="../../index.html#projekt-schalthebel">Zurück</a></header>
+<main><div id="bild"><div id="text" aria-live="polite"><em id="modus">H-Schaltung</em><b id="gang">N</b><span id="tun">Modell lädt</span></div></div>
+<aside><h1>Schalthebel zum Durchschalten</h1>
+<section><h2>H-Schaltung</h2><div id="h"></div></section>
+<section><h2>Sequenziell</h2><div id="s"></div></section>
+<section><h2>Automatik mit Motor</h2><div id="m"></div><div class="reihe" style="margin-top:6px"><button id="motor" aria-pressed="false">Motor anbauen</button></div><small style="display:block;margin-top:6px">H und sequenziell gehen auch ganz ohne Motor. In der Automatik steht der Hebel still, die Kupplung trittst du selbst.</small></section>
+<section class="reihe"><button id="alle">Alle Gänge zeigen</button><button id="stop">Anhalten</button></section>
+<section><label for="tempo">Tempo<input id="tempo" type="range" min="0.2" max="2" step="0.1" value="0.8"></label></section>
+<section><h2>Ansicht</h2><div class="reihe" style="margin-bottom:6px"><button id="nur" aria-pressed="false" style="flex-basis:100%">Nur benutzte Teile zeigen</button></div><div class="reihe" id="sicht"></div><div class="reihe zwei" style="margin-top:6px"><button id="rahmen" aria-pressed="false">Rahmen ausblenden</button><button id="glas" aria-pressed="false">Hebel durchsichtig</button><button id="ton" aria-pressed="false">Klick hören</button></div></section>
+<small>Ziehen dreht das Modell, Mausrad oder zwei Finger zoomen. Rückwärtsgang und Leerlauf gibt es nur im H. Pink sind die gedruckten Federn. Seilwege und Kräfte sind angenommen, nicht am Auto gemessen.</small>
+</aside></main>
+<script src="../../three.min.js"></script><script src="drehung.js"></script>
+<script src="teile.js"></script><script src="kin.js"></script>
+<script>{
+const $=i=>document.getElementById(i),box=$('bild');
+if(!(()=>{try{const c=document.createElement('canvas');return c.getContext('webgl2')||c.getContext('webgl')}catch(e){return null}})())$('tun').textContent='Dieses Gerät kann das 3D-Modell nicht anzeigen.';
+const F={scheibe:'#e07b1f',folger:'#f3b562',seilplatte:'#2f6fc1',hebelplatte:'#3f9a5a',bolzen:'#c8102e',umschalter:'#8a4fc0',wippe:'#b9c46a',klinke_f:'#c8102e',klinke_b:'#7a0f22',hebel:'#8d929a',griff:'#1b1b1f',knopf:'#c8102e',abzug:'#c8102e',anschlag_6:'#c8102e',anschlag_1:'#c8102e',puffer_6:'#ff3d9a',puffer_1:'#ff3d9a',anschlagfeder:'#ff3d9a',mitnehmerfeder:'#ff3d9a',haken:'#8a4fc0',klickzunge:'#ff3d9a',auto_platte:'#1f9e8f',auto_kurbel:'#1f9e8f',auto_druecker:'#1f9e8f',auto_servo:'#3b3f46',huelse:'#3a3a42',sperre:'#e2466a',oberteil:'#d5d2cc',kragen:'#a9834f',wand_l:'#d5d2cc',wand_r:'#d5d2cc',wand_h:'#d5d2cc',grund:'#b7b3ac',schubhebel:'#5fa3e6',winkelhebel:'#7fd0e0',stoessel:'#ff3d9a',zentrierfeder:'#ff3d9a',fangfeder:'#ff3d9a',druckwippe:'#8a4fc0',zentrierwippe:'#e0b400',fangstift:'#e0b400',distanz:'#d5d2cc',lagerhuelse:'#d5d2cc',rastarm:'#ff3d9a',sperrfeder:'#ff3d9a',feder_f:'#ff3d9a',feder_b:'#ff3d9a',hakenfeder:'#ff3d9a',haltering:'#ff3d9a',sicherungsstift:'#a9834f'};
+const stahl='#75797f',rahmen=['oberteil','kragen','sicherungsstift','wand_l','wand_r','wand_h'];
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,10,3000),R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+cam.up.set(0,0,1);R.outputEncoding=THREE.sRGBEncoding;R.setPixelRatio(Math.min(2,devicePixelRatio));box.prepend(R.domElement);
+sc.add(new THREE.HemisphereLight('#ffffff','#a59f96',.75));
+const li=(x,y,z,s)=>{const l=new THREE.DirectionalLight('#fff',s);l.position.set(x,y,z);sc.add(l)};li(200,-300,400,.65);li(-300,200,150,.3);
+const buf=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+const N={};
+for(const k in TEILE){const v=Float32Array.from(buf(TEILE[k][0],Int16Array),x=>x/100),t=buf(TEILE[k][1],Uint16Array);
+ let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(v,3));g.setIndex(new THREE.BufferAttribute(t,1));g=g.toNonIndexed();g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:new THREE.Color(F[k]||stahl).convertSRGBToLinear(),roughness:F[k]?.7:.35,metalness:F[k]?0:.5,side:THREE.DoubleSide}));m.matrixAutoUpdate=false;N[k]=m;sc.add(m)}
+const ra=N.rastarm.geometry.attributes.position,ra0=ra.array.slice(),sf=N.sperrfeder.geometry.attributes.position,sf0=sf.array.slice(),af=N.anschlagfeder.geometry.attributes.position,af0=af.array.slice(),mf=N.mitnehmerfeder.geometry.attributes.position,mf0=mf.array.slice();
+const st=(a,b,r,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,16),new THREE.MeshStandardMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:.6}));sc.add(m);m.setze=(a,b)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);m.position.copy(A).addScaledVector(d,.5);m.scale.set(1,d.length(),1);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())};return m};
+const s1=st(0,0,1.6,'#4c5057'),s2=st(0,0,1.6,'#4c5057');
+for(const [y,z] of [[12,54.5],[-19.5,35.7]]){const c=new THREE.CatmullRomCurve3([[96,y,z],[125,y,z],[165,y*1.2,z-8],[205,y*1.5,z-34]].map(p=>new THREE.Vector3(...p)));sc.add(new THREE.Mesh(new THREE.TubeGeometry(c,30,3,14),new THREE.MeshStandardMaterial({color:'#050506',roughness:.8})))}
+const O=new Drehung(cam,R.domElement);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','3D-Modell des Schalthebels, mit den Pfeiltasten drehbar');O.minDistance=180;O.maxDistance=1100;
+const blick={Gesamt:[[430,-520,330],[15,0,118]],Mechanik:[[250,-330,120],[5,0,55]],Unten:[[180,-300,-190],[5,0,45]],Knopf:[[190,-230,330],[0,0,250]],Anzeige:[[-110,-150,340],[0,0,262]],Oben:[[40,-60,560],[5,0,60]]};
+const sicht=n=>{const s=box.clientWidth/box.clientHeight<.95?1.25:1,[p,z]=blick[n];O.target.set(...z);cam.position.set(...p.map((v,i)=>z[i]+(v-z[i])*s));O.update()};
+let motor=false,neu=true;const nurM=['auto_platte','auto_kurbel','auto_motor','auto_druecker','auto_servo'];
+let S=ruhe(),plan_=[],i=0,t=0,ziel=null,schlange=[],halt=0,ton=null;
+function zeige(){const l=lage(S,TAB);for(const k in l)if(N[k]){N[k].matrix.fromArray(l[k]);N[k].matrixWorldNeedsUpdate=true}
+
+ for(let j=0;j<ra0.length;j+=3){const q=Math.min(1,Math.max(0,(ra0[j+1]+31)/27));ra.array[j]=ra0[j]+l._rast*q*q*(3-q)/2}ra.needsUpdate=true;
+ for(let j=0;j<af0.length;j+=3){const u=af0[j+1]<-22,q=(57-af0[j])/(57-(u?36:43));af.array[j+2]=af0[j+2]-(u?l._a1:l._a6)*Math.min(1.2,q*q)}af.needsUpdate=true;
+ for(let j=0;j<mf0.length;j+=3){const q=Math.max(0,Math.min(1,(36.5+mf0[j+1])/20));mf.array[j+2]=mf0[j+2]-4.9*S.kup*q*q}mf.needsUpdate=true;
+ const w=Math.asin(l.sperre[2]);for(let j=0;j<sf0.length;j+=3){const q=Math.max(0,Math.min(1,(26-sf0[j])/11));sf.array[j+2]=sf0[j+2]-17*Math.sin(Math.abs(w))*q}sf.needsUpdate=true;
+ s1.setze(l._seil[0],[100,12,54.5]);s2.setze(l._seil[1],[100,-19.5,35.7]);
+ const n=S.modus+NAME[S.gang];$('gang').textContent=n.replace('M','A');{const [t,c]={H:['H-Schaltung','#1f63c0'],S:['Sequenziell','#b85400'],M:['Automatik','#0f7a68']}[S.modus];$('modus').textContent=t;$('modus').style.background=c;for(const [i,m] of [['h','H'],['s','S'],['m','M']]){const q=$(i).parentElement;q.classList.toggle('aktiv',m===S.modus);q.style.setProperty('--k',c);q.style.setProperty('--m',m===S.modus?({H:'#4b93f0',S:'#e07a1a',M:'#1f9e8f'})[m]:'')}}for(const b of document.querySelectorAll('[data-z]')){b.classList.toggle('an',b.dataset.z===n);b.classList.toggle('dran',b.dataset.z===ziel&&ziel!==n)}}
+function klick(){if(!ton)return;const n=ton.createBuffer(1,2200,ton.sampleRate),d=n.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*Math.exp(-j/170);const q=ton.createBufferSource();q.buffer=n;q.connect(ton.destination);q.start()}
+function geh(z){if(z[0]==='M'&&!motor)motorAn(true);ziel=z;schlange=[z]}
+function weiter(dt){if(!plan_.length){const z=schlange.shift();if(!z)return false;ziel=z;plan_=plan(S,z[0],NAME.indexOf(z.slice(1)));i=0;t=0;if(!plan_.length){return true}}
+ const a=plan_[i];t+=dt;const k=Math.min(1,t/a.t);a.f(S,k);$('tun').textContent=a.text;
+ if(k===1){if(a.ende)Object.assign(S,a.ende);if(a.klick)klick();i++;t=0;if(i>=plan_.length){plan_=[];if(!schlange.length)$('tun').textContent='Gang '+NAME[S.gang]+(S.modus==='H'?' im H eingelegt':S.modus==='M'?', Automatik, der Hebel steht still':' sequenziell eingelegt');if(NAME[S.gang]==='N')$('tun').textContent='Leerlauf'}}
+zeige();return true}
+function motorAn(a){motor=a;neu=true;nurM.forEach(k=>N[k].visible=a);$('motor').classList.toggle('an',a);$('motor').setAttribute('aria-pressed',a);$('motor').textContent=a?'Motor abbauen':'Motor anbauen'}
+const kn=z=>`<button data-z="${z}">${z}</button>`;
+$('h').innerHTML=['HR','H1','H3','H5','HN','H2','H4','H6'].map(kn).join('');$('s').innerHTML=NAME.slice(2).map(n=>kn('S'+n)).join('');$('m').innerHTML=NAME.slice(2).map(n=>`<button data-z="M${n}">A${n}</button>`).join('');
+document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{halt=0;$('stop').textContent='Anhalten';geh(b.dataset.z)});$('motor').onclick=()=>{if(motor&&(S.modus==='M'||schlange.some(z=>z[0]==='M'))){schlange=[];$('tun').textContent='Erst in H oder sequenziell wechseln, dann abbauen';return}motorAn(!motor)};
+const TOUR=['HR','HN','H1','H2','H3','H4','H5','H6','S6','S5','S4','S3','S2','S1','M1','M6','M1','S1','H1','HN'];
+$('alle').onclick=()=>{halt=0;$('stop').textContent='Anhalten';schlange=[...TOUR]};
+$('stop').onclick=()=>{halt^=1;$('stop').textContent=halt?'Weiter':'Anhalten'};
+$('sicht').innerHTML=Object.keys(blick).map(n=>`<button data-b="${n}">${n}</button>`).join('');document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>sicht(b.dataset.b));
+const rahmenAus=a=>{neu=true;rahmen.forEach(k=>N[k].visible=!a);$('rahmen').classList.toggle('an',a);$('rahmen').setAttribute('aria-pressed',a)};
+$('rahmen').onclick=()=>rahmenAus(N.oberteil.visible);
+let glasAn=false,nurAn=false;
+// Welche Teile arbeiten gerade? Haengt vom Modus und vom laufenden Schritt ab
+const W=s=>s.split(' '),SEIL=W('bolzen bolzenkern seilplatte seilstift schubhebel schubstift winkelhebel winkelschraube'),HAND=W('hebel griff hebelplatte'),
+ WALZE=W('mitnehmer mitnehmerfeder wippe klinke_f klinke_b feder_f feder_b scheibe folger folgerstifte klickzunge lager lagerhuelse rastarm rastachse'),
+ WECHSEL=W('hebel griff knopf kern druckwippe stoessel umschalter haken hakenfeder haltering hebelplatte zentrierwippe zentrierfeder fangstift fangfeder'),
+ RUECK=W('griff abzug abzugachse huelse sperre sperrachse sperrfeder'),MOT=W('auto_platte auto_kurbel auto_motor auto_druecker auto_servo');
+function aktiv(){const a=new Set([...SEIL,'griff','knopf','haltering']),d=l=>l.forEach(k=>a.add(k));
+ if(S.modus==='H')d(HAND);if(S.modus==='S'){d(HAND);d(WALZE);d(['zentrierwippe','zentrierfeder'])}if(S.modus==='M'){d(WALZE);d(MOT)}
+ if(S.knopf>.01||S.bolt>.01&&S.bolt<7.99)d(WECHSEL);if(S.abzug>.01)d(RUECK);if(S.griff%180||S.kup>.01&&S.kup<.99)d(['griff','mitnehmer','auto_druecker','auto_servo']);
+ if(S.modus!=='M'&&S.gang>1){const g=S.gang===2?'1':S.gang===7?'6':0;if(g&&S.modus==='S')d(['anschlag_'+g,'puffer_'+g])}return a}
+const GL=['hebel','griff','huelse'],alt_={};
+function durch(){let neu_=false;const a=nurAn?aktiv():null;for(const k in N){const o=a&&!a.has(k)?.07:glasAn&&GL.includes(k)?.22:1;if(alt_[k]===o)continue;alt_[k]=o;neu_=true;const m=N[k].material;m.transparent=o<1;m.opacity=o;m.depthWrite=o===1;m.needsUpdate=true;N[k].renderOrder=o<1?1:0}return neu_}
+const druck=(i,a)=>{$(i).classList.toggle('an',a);$(i).setAttribute('aria-pressed',a)};
+$('glas').onclick=()=>{glasAn=!glasAn;druck('glas',glasAn);durch()};
+$('nur').onclick=()=>{nurAn=!nurAn;druck('nur',nurAn);durch()};
+$('ton').onclick=()=>{if(ton){ton.close();ton=null}else{ton=new AudioContext();klick()}$('ton').classList.toggle('an',!!ton);$('ton').setAttribute('aria-pressed',!!ton)};
+function mass(){neu=true;R.setSize(box.clientWidth,box.clientHeight,false);cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(mass);ro.observe(box);mass();sicht('Gesamt');motorAn(false);zeige();$('tun').textContent='Tippe auf einen Gang, zum Beispiel H1 und danach S3';
+let alt=performance.now(),hand=0;function lauf(n){if(!hand){const d=Math.min(.05,(n-alt)/1000);if(!halt&&weiter(d*$('tempo').value))neu=true}alt=n;if(O.update())neu=true;if(durch())neu=true;if(neu){neu=false;R.render(sc,cam)}requestAnimationFrame(lauf)}requestAnimationFrame(lauf);
+self.film={bild2(dt){return weiter(dt)},zeichne(){R.render(sc,cam)},start(l){hand=1;schlange=[...l]},bild(dt){const r=weiter(dt);R.render(sc,cam);return r},sicht(p,z){O.target.set(...z);cam.position.set(...p);O.update()},rahmenAus,stand:()=>S.modus+NAME[S.gang]};
+}</script></body></html>
