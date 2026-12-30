@@ -3,7 +3,8 @@ const TAU = Math.PI * 2;
 {
 const $ = i => document.getElementById(i), klemm = (x, a, b) => Math.max(a, Math.min(b, x)), zuf = n => { const x = Math.sin(n * 91.7 + 1.3) * 43758.5453; return x - Math.floor(x); }, ruhig = matchMedia('(prefers-reduced-motion: reduce)');
 const BRETT = [0.3, 0.7, 1.1, 1.5], X0 = -0.64, X1 = 0.42, Z0 = -0.29, Z1 = -0.01, KOPF = 0.06, L = 0.36, PX = 800, SX = 106, SZ = 28; // Staubfeld, Kopfradius, Länge der Armglieder, Bildpunkte je Meter, Messraster in Zentimetern
-const cv = $('buehne'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }), sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
+const cv = $('buehne'); let R; try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); } catch (e) { $('zimmer').classList.add('ohne3d'); document.querySelector('.worte p').textContent = 'Dieses Gerät kann die 3D-Szene nicht zeigen. Darum steht hier ein Bild davon.'; throw e; }
+const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
 R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.9; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; sc.background = farbe('#d9d6d0');
 
 /* ---- Licht: heller Raum, Sonne durch ein Fenster ---- */
