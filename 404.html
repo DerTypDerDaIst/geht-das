@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Zeigt GitHub Pages, wenn es eine Adresse nicht gibt. Heißt das Repository einmal anders als geht-das, muss es nur in der nächsten Zeile geändert werden -->
+<base href="/geht-das/">
+<title>Geht das? Diesmal nicht.</title>
+<meta name="description" content="Diese Seite gibt es nicht.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0e">
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 400 900; font-stretch: 62% 125%; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px 48px; padding: 40px max(20px, calc((100vw - 1200px) / 2)); background: #0c0c0e; color: #fff; font: 450 19px/1.55 Archivo, system-ui, sans-serif; overflow: hidden; }
+h1 { margin: 0 0 20px; font-size: clamp(40px, 6vw, 92px); font-weight: 800; font-stretch: 114%; letter-spacing: -.018em; line-height: 1; text-wrap: balance; }
+p { margin: 0 0 30px; max-width: 34ch; }
+a { display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 40px; background: #e10613; color: #fff; font-weight: 700; text-decoration: none; } a:hover { background: #b8040f; } a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+svg { width: 100%; max-height: 80svh; overflow: visible; } path { fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; } .zahn { stroke: #e10613; fill: #e10613; } .boden { stroke: #5c5f66; }
+#rad { animation: ruckt 3.6s ease-in-out infinite; } @keyframes ruckt { 0%, 100% { transform: rotate(-9deg); } 45%, 55% { transform: rotate(9deg); } }
+@media (max-width: 759px) { body { grid-template-columns: 1fr; align-content: center; } svg { max-height: 44svh; } }
+@media (prefers-reduced-motion: reduce) { #rad { animation: none; } }
+</style></head><body>
+<main><h1>Geht das? Diesmal nicht.</h1><p>Diese Seite gibt es nicht. Vielleicht hat die Adresse einen Tippfehler, oder das Projekt ist umgezogen.</p><a href="index.html">Zur Startseite</a></main>
+<svg viewBox="-200 -190 400 420" aria-hidden="true"><path class="boden" d="M-200 206H200"/><g id="rad"></g><g id="zahn"></g></svg>
+<script src="zahnrad.js"></script>
+<script>
+// Ein Zahnrad, dem ein Zahn fehlt: Es kommt hin und her, aber nie herum. Der Zahn liegt unten
+if (typeof zahnkranz === 'function') {
+  const Z = 14, M = 22, p = zahnkranz(Z, M), je = p.length / Z, weg = l => l.map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L'), kreis = r => `M${r} 0A${r} ${r} 0 1 0 ${-r} 0A${r} ${r} 0 1 0 ${r} 0Z`;
+  document.getElementById('rad').innerHTML = `<g transform="rotate(${90 - 360 / Z * 2})"><path d="M${weg(p.slice(je))}Z${kreis(112)}${kreis(34)}"/></g>`;
+  // Der Zahn kippt auf seine Flanke, der tiefste Punkt berührt genau den Boden
+  const w = -0.24, liegt = p.slice(0, je).map(([x, y]) => [x - Z * M / 2, y]).map(([x, y]) => [x * Math.cos(w) - y * Math.sin(w) + 112, x * Math.sin(w) + y * Math.cos(w)]), tief = Math.max(...liegt.map(q => q[1]));
+  document.getElementById('zahn').innerHTML = `<path class="zahn" d="M${weg(liegt.map(([x, y]) => [x, y + 203 - tief]))}Z"/>`;
+}
+</script>
+</body></html>

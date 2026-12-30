@@ -11,7 +11,7 @@
 //   offen   was noch nicht klar ist
 //   bild    Bild aus dem Ordner bilder, dazu bildtext: was darauf zu sehen ist. Ohne Bild malt die Seite selbst ein Zeichen
 //   seite   eigene Unterseite, zum Beispiel 'projekte/mein-projekt/index.html'
-//   zeigen  true: Der Roboterarm hält das Projekt oben auf der Startseite hoch (am besten höchstens 4)
+//   zeigen  true: Der Roboterarm hält das Projekt oben auf der Startseite hoch (höchstens 6, mehr zeigt er nicht)
 
 const PROJEKTE = [
   {

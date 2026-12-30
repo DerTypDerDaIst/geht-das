@@ -33,7 +33,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #leinwand { position: absolute; inset: 0; opacity: 0; transition: opacity .7s; } #leinwand canvas { display: block; width: 100%; height: 100%; } .da #leinwand { opacity: 1; }
 #schritte { position: relative; z-index: 2; margin-top: -100vh; pointer-events: none; }
 .schritt { position: relative; }
-#s0 { height: 100vh; } #s1 { height: 190vh; } #s2 { height: 150vh; } #s3 { height: 220vh; }
+#s0 { height: 100vh; } #s1 { height: 165vh; } #s2 { height: 135vh; } #s3 { height: 190vh; }
 .halt { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .text { position: absolute; left: var(--seite); top: 50%; width: min(38vw, 500px); transform: translateY(-50%); }
 .text h2 + p { margin-top: 22px; font-size: 19px; } .text .leise { margin-top: 14px; font-size: 16px; color: #b3b6bd; }
@@ -54,7 +54,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .marke span { position: absolute; left: 46px; top: -15px; padding: 3px 11px; border-radius: 4px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 24px; white-space: nowrap; } .marke i { font-style: normal; } .marke b { font-variant-numeric: tabular-nums; font-weight: 800; }
 .marke.links::before { left: -46px; } .marke.links span { left: auto; right: 46px; } .marke.rot span { background: var(--rot); color: #fff; } .marke.rot::before { border-color: var(--rot); } .marke.rot::after { background: var(--rot); }
 .grenze { margin-top: 16px; font-weight: 700; opacity: 0; transition: opacity .2s; } .grenze.an { opacity: 1; } .grenze::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 9px; border-radius: 50%; background: var(--rot); }
-#schau { margin-top: 30px; padding-top: 24px; border-top: 1px solid #44464d; } .schau-name { font-size: 27px; font-weight: 800; line-height: 1.15; } #schau-kurz { margin: 8px 0 22px; min-height: 3.1em; } #schau.neu > p { animation: rein .4s; } @keyframes rein { from { opacity: 0; } }
+#schau { margin-top: 30px; padding-top: 24px; border-top: 1px solid #44464d; } .schau-name { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 27px; font-weight: 800; line-height: 1.15; } .schau-name small { flex: none; font-size: 16px; font-weight: 500; color: #b3b6bd; font-variant-numeric: tabular-nums; } #schau-kurz { margin: 8px 0 22px; min-height: 3.1em; } #schau.neu #schau-name, #schau.neu > #schau-kurz { animation: rein .4s; } @keyframes rein { from { opacity: 0; } }
 .ohne3d #teiler, .ohne3d #griff, .ohne3d #hellseite { display: none; } .ohne3d ~ #schritte .schritt { height: 100vh !important; } .ohne3d ~ #schritte .zweifarb { --k: -9px !important; } .ohne3d ~ #schritte .tipp { visibility: hidden; }
 
 /* Bänder */
@@ -94,7 +94,7 @@ footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 64px; padding:
 @media (max-width: 1099px) { .marke i, #m-planet, #m-ring { display: none; } }
 @media (max-width: 899px) {
   .kopfzeile, .versuch, .umgekehrt, footer { grid-template-columns: 1fr; }
-  .projekt summary { grid-template-columns: 64px 1fr 24px; gap: 12px 18px; } .zeichen svg { width: 64px; } .stand { grid-column: 2; grid-row: 2; grid-template-columns: 110px auto; align-items: center; gap: 12px; } .plus { grid-column: 3; grid-row: 1; }
+  .projekt summary { grid-template-columns: 64px minmax(0, 1fr) 24px; gap: 12px 18px; } .zeichen svg { width: 64px; } .stand { grid-column: 2; grid-row: 2; grid-template-columns: 110px auto; align-items: center; gap: 12px; } .plus { grid-column: 3; grid-row: 1; }
   .innen { grid-template-columns: 1fr; padding: 4px 0 38px; }
 }
 @media (max-width: 759px) {

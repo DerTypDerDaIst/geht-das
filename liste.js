@@ -1,7 +1,7 @@
 // Baut aus projekte.js die Übersicht, die Filter und die Auswahl für den Roboterarm
 const STUFEN = [['idee', 'Idee'], ['gerechnet', 'Gerechnet'], ['modell', 'Modell'], ['laeuft', 'Läuft']];
 const LISTE = (typeof PROJEKTE === 'undefined' ? [] : PROJEKTE).filter(p => p && p.name).map((p, i) => ({ ...p, nr: i + 1, stufe: Math.max(0, STUFEN.findIndex(s => s[0] === p.stand)), id: 'projekt-' + p.name.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
-const SCHAU = LISTE.filter(p => p.zeigen).length ? LISTE.filter(p => p.zeigen) : LISTE.slice(0, 3);
+const SCHAU = LISTE.filter(p => p.zeigen).slice(0, 6); if (!SCHAU.length) SCHAU.push(...LISTE.slice(0, 3)); // mehr als sechs wären beim Scrollen zu lang
 
 // Das Zeichen eines Projekts: die Kurve, die ein Stift in einem rollenden Zahnrad malt. Welche Räder es sind, folgt aus dem Namen
 function kurve(name) {
@@ -32,15 +32,15 @@ const ziel = $('liste'); ziel.append(...LISTE.map(reihe));
 if (!LISTE.length) ziel.append(bau('p', 'leer', typeof PROJEKTE === 'undefined' ? 'In projekte.js steckt ein Tippfehler. Meist fehlt ein Komma oder ein Anführungszeichen.' : 'Bald geht es hier los.'));
 for (const p of LISTE) if (!STUFEN.some(s => s[0] === p.stand)) console.warn(`projekte.js: „${p.name}“ hat einen unbekannten Stand. Erlaubt sind ${STUFEN.map(s => s[0]).join(', ')}.`);
 
-// Filter gibt es erst ab fünf Projekten, Themen erst, wenn es mindestens zwei sind
+// Filter gibt es erst ab acht Projekten, Themen erst, wenn es mindestens zwei sind
 const wahl = { stand: '', thema: '' }, themen = [...new Set(LISTE.map(p => p.thema).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
 const filtern = () => { for (const d of ziel.querySelectorAll('.projekt')) d.hidden = !!(wahl.stand && d.dataset.stand !== wahl.stand || wahl.thema && d.dataset.thema !== wahl.thema); $('keine').hidden = !LISTE.length || !!ziel.querySelector('.projekt:not([hidden])'); };
 const gruppe = (feld, eintraege, ort) => { for (const [wert, name, zahl] of eintraege) { const b = bau('button', '', [name, bau('small', '', String(zahl))]); b.type = 'button'; b.disabled = !zahl; b.setAttribute('aria-pressed', String(wert === '')); b.onclick = () => { wahl[feld] = wert; for (const c of ort.children) c.setAttribute('aria-pressed', String(c === b)); filtern(); }; ort.append(b); } };
-const viele = LISTE.length > 4; $('filter-stand').hidden = !viele; gruppe('stand', [['', 'Alle', LISTE.length], ...STUFEN.map(([w, n], i) => [w, n, LISTE.filter(p => p.stufe === i).length])], $('filter-stand'));
+const viele = LISTE.length > 7; $('filter-stand').hidden = !viele; gruppe('stand', [['', 'Alle', LISTE.length], ...STUFEN.map(([w, n], i) => [w, n, LISTE.filter(p => p.stufe === i).length])], $('filter-stand'));
 if (viele && themen.length > 1) { $('filter-thema').hidden = false; gruppe('thema', [['', 'Alle Themen', LISTE.length], ...themen.map(t => [t, t, LISTE.filter(p => p.thema === t).length])], $('filter-thema')); }
 
-// Der letzte Schritt oben ist so lang, dass jedes gezeigte Projekt gleich viel Platz bekommt
-$('s4').style.height = `${100 + 65 * Math.max(1, SCHAU.length)}vh`;
+// Der letzte Schritt oben wächst mit jedem gezeigten Projekt, damit jedes gleich viel Platz bekommt
+$('s4').style.height = `${100 + 46 * Math.max(1, SCHAU.length)}vh`;
 
 // Ein Link auf ein Projekt klappt es auf
 const spring = () => { let d = null; try { d = location.hash.length > 1 && $(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* kein gültiger Anker */ } if (d && d.matches('.projekt')) { d.hidden = false; d.open = true; requestAnimationFrame(() => d.scrollIntoView({ behavior: 'instant', block: 'start' })); } };

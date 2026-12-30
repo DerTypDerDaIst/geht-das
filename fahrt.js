@@ -56,7 +56,7 @@ const start = async () => {
     const zeigt = stufe(p, 3.3, 3.62); brett.visible = zeigt > 0.01 && SCHAU.length > 0; brett.scale.setScalar(Math.max(0.01, zeigt)); brett.position.x = MASS.hand * (1 - zeigt); const nr = klemm(Math.round(runden()), 0, N - 1); if (brett.visible && front.material.map !== bilder[nr]) { const neu = !front.material.map; front.material.map = bilder[nr]; if (neu) front.material.needsUpdate = true; } if (nr !== gezeigt) { gezeigt = nr; schau(nr); }
     // Zeichnung links, Modell rechts
     const grenze = p < 1 ? mix(halb, 1, stufe(p, 0.2, 0.92)) : 1 - stufe(h[1], 0.12, 0.88), g = klemm(grenze), x = Math.round(B * g); $('hellseite').style.clipPath = `inset(0 ${(100 - 100 * g).toFixed(2)}% 0 0)`;
-    $('kopf').classList.toggle('klar', g === 0); teiler.style.transform = `translateX(${x}px)`; teiler.style.visibility = g > 0.001 && g < 0.999 ? '' : 'hidden'; const fass = 1 - stufe(p, 0.02, 0.16); teiler.firstElementChild.style.opacity = fass; teiler.style.pointerEvents = fass > 0.5 ? '' : 'none'; teiler.setAttribute('aria-valuenow', Math.round(100 * halb));
+    $('kopf').classList.toggle('klar', g === 0); teiler.style.transform = `translateX(${x}px)`; teiler.style.visibility = g > 0.001 && g < 0.999 ? '' : 'hidden'; const fass = 1 - stufe(p, 0.02, 0.16); teiler.firstElementChild.style.opacity = fass; teiler.style.pointerEvents = fass > 0.5 ? '' : 'none'; teiler.setAttribute('aria-valuenow', Math.round(100 * halb)); teiler.setAttribute('aria-valuetext', `${Math.round(100 * halb)} Prozent Zeichnung`);
     for (const e of farbtexte) e.el.style.setProperty('--k', (x - e.x).toFixed(1) + 'px');
     R.setScissorTest(true); R.setScissor(0, 0, B, H); R.clear();
     if (x > 0) { for (const f of strich) f(true); boden.visible = false; R.shadowMap.autoUpdate = false; R.setScissor(0, 0, x, H); R.render(sc, cam); for (const f of strich) f(false); boden.visible = true; R.shadowMap.autoUpdate = true; }
@@ -97,6 +97,6 @@ const start = async () => {
   getriebe.visible = brett.visible = true; R.compile(sc, cam); await pause(); bild(); box.classList.add('da');
 };
 // Name und Satz zum Schild
-function schau(i) { const p = SCHAU[i], f = $('schau'); if (!p) { f.hidden = true; return; } $('schau-name').textContent = p.name; $('schau-kurz').textContent = p.kurz || ''; $('schau-link').href = '#' + p.id; f.classList.remove('neu'); void f.offsetWidth; f.classList.add('neu'); }
+function schau(i) { const p = SCHAU[i], f = $('schau'); if (!p) { f.hidden = true; return; } $('schau-name').textContent = p.name; $('schau-kurz').textContent = p.kurz || ''; $('schau-nr').textContent = `${i + 1} von ${SCHAU.length}`; $('schau-link').href = p.seite || '#' + p.id; $('schau-link').textContent = p.seite ? 'Zum Projekt' : 'Mehr dazu'; f.classList.remove('neu'); void f.offsetWidth; f.classList.add('neu'); }
 requestAnimationFrame(() => setTimeout(start));
 }
