@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heimkino: Kino im eigenen Haus</title>
+<meta name="claude:search" content="Interaktive Projektseite über ein selbst gebautes Heimkino für die eigene Videosammlung. Sechs erfundene Filme laufen als gezeichnete Szenen auf einem Fernseher und färben den Raum. Darunter lässt sich das Intro einer Serie über den Ton finden und der Aufbau der Startseite umbauen.">
+<meta name="description" content="Eine eigene Startseite für die eigene Videosammlung. Zum Ausprobieren mit erfundenen Filmen.">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='5' width='28' height='19' rx='3' fill='%23e10613'/%3E%3Cpath d='M13 10l7 4.500-7 4.500zM10 28h12' fill='%23fff' stroke='%23e10613' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../unterseite.css"><link rel="stylesheet" href="stil.css"></head><body>
+<a class="sprung" href="#intro">Zum Intro-Finder springen</a>
+<header id="kopf"><a href="../../index.html"><svg viewBox="-16 -16 32 32" aria-hidden="true"><path d="M0-13.6 2.6-13.4 3.3-9.9 5.8-8.6 8.8-10.6 11.1-7.9 9.3-4.8 10.2-2.1 13.6-1.2 13.4 2.6 9.9 3.3 8.6 5.8 10.6 8.8 7.9 11.1 4.8 9.3 2.1 10.2 1.2 13.6-2.6 13.4-3.3 9.9-5.8 8.6-8.8 10.6-11.1 7.9-9.3 4.8-10.2 2.1-13.6 1.2-13.4-2.6-9.9-3.3-8.6-5.8-10.6-8.8-7.9-11.1-4.8-9.3-2.1-10.2-1.2-13.6ZM5.4 0A5.4 5.4 0 1 0-5.4 0 5.4 5.4 0 1 0 5.4 0Z"/></svg>Geht das?</a><a href="../../index.html#projekt-heimkino">Zurück</a></header>
+
+<main>
+<section id="saal"><canvas id="glut" width="48" height="27" aria-hidden="true"></canvas>
+<div class="worte"><h1>Kino im eigenen Haus.</h1><p>Such dir einen Film aus. Das Bild färbt den ganzen Raum.</p></div>
+<div class="tv"><canvas id="bild" width="960" height="540" role="img" aria-label="Gezeichnete Filmszene"></canvas><div class="unterlage"><div><small id="filmart">Film</small><b id="filmname"></b></div><p id="untertitel"></p></div><div class="fortschritt"><i id="lauf"></i></div><span class="fuss" aria-hidden="true"></span></div>
+<div class="moebel" aria-hidden="true"><canvas id="spiegel" width="48" height="27"></canvas><svg class="katze" id="katze" viewBox="0 0 120 130"><path id="schwanz" d="M88 116c26 4 34-16 20-30" fill="none" stroke="#050506" stroke-width="9" stroke-linecap="round"/><path d="M34 122c-10-34 0-52 14-60-8-6-12-14-11-24l-1-20 13 9c4-2 14-2 18 0l13-9-1 20c1 10-3 18-11 24 20 8 30 30 22 60z" fill="#050506"/><g id="augen" fill="#ffd45e"><ellipse cx="50" cy="38" rx="3.500" ry="4.500"/><ellipse cx="66" cy="38" rx="3.500" ry="4.500"/></g></svg></div>
+<div class="regal" id="regal" role="group" aria-label="Film wählen"></div>
+<div class="tonwahl"><span>Untertitel</span><div class="tasten" id="sprache" role="group" aria-label="Untertitel"><button type="button" data-u="0" aria-pressed="true">Deutsch</button><button type="button" data-u="1" aria-pressed="false">English</button><button type="button" data-u="-1" aria-pressed="false">Aus</button></div><button type="button" class="stopp" id="stopp" aria-pressed="false">Pause</button></div></section>
+
+<section class="ab hell" id="intro"><div class="kopfzeile"><h2>Finde das Intro. Nur am Ton.</h2><p>Zwei Folgen einer Serie, beide klingen anders. Aber eine Stelle ist gleich: das Intro. Schieb Folge 2 so lange, bis die Wellen aufeinander passen.</p></div>
+<div class="finder"><div class="spuren"><div class="spur"><b>Folge 1</b><canvas id="spur1"></canvas></div><div class="spur zieh"><b>Folge 2</b><canvas id="spur2"></canvas></div><label class="regler"><span>Folge 2 verschieben <output id="o-schub"></output></span><input type="range" id="schub" min="-110" max="110" step="0.5" value="-70"></label></div>
+<div class="treffer"><div><span class="titelchen">So ähnlich ist die beste Stelle</span><b id="punkte">0 %</b></div><canvas id="kurve" role="img" aria-label="Ähnlichkeit für jede Verschiebung"></canvas><p id="ergebnis" aria-live="polite"></p><button class="knopf" type="button" id="suche">Selbst suchen lassen</button></div></div>
+<div class="abspieler" id="abspieler" hidden><canvas id="klein" width="640" height="270" aria-hidden="true"></canvas><button type="button" id="ueber" class="knopf" hidden>Intro überspringen</button><div class="zeitleiste"><i id="introfeld"></i><u id="kopf_"></u></div><p id="spielzeit"></p></div>
+<p class="beispiel" style="margin-top:22px">Im echten Heimkino vergleicht der Rechner nachts so die Folgen einer Serie. Hier sind Töne und Folgen erfunden, gerechnet wird aber wirklich, in deinem Browser.</p></section>
+
+<section class="ab dunkel" id="aufbau"><div class="kopfzeile"><h2>Jedes Design baut das Kino um.</h2><p>Nicht nur neue Farben: Menü, Bühne und Titelbilder wandern an einen anderen Platz. Dreizehn Designs gibt es, fünf zum Ausprobieren.</p></div>
+<div class="tasten" id="bauarten" role="group" aria-label="Aufbau"></div><div class="modell" id="modell" aria-hidden="true"></div><p class="kurzsatz" id="bausatz" aria-live="polite"></p></section>
+
+<section class="ab" id="kann"><div class="kopfzeile"><h2>Was es sonst noch kann.</h2></div>
+<ul class="kann"><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="16" r="7"/><path d="M4 41c0-9 6-14 13-14s13 5 13 14M30 10a7 7 0 0 1 0 13M35 28c5 2 9 6 9 13"/></svg><h3>Jeder hat sein Profil</h3><p>Eigene Liste, eigene Stelle im Film. Weiterschauen klappt genau dort, wo man aufgehört hat.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5v24M14 20l10 10 10-10M7 36v6h34v-6"/></svg><h3>Auch ohne Netz</h3><p>Folgen lassen sich aufs Handy laden, zum Beispiel für eine Zugfahrt.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 40V28M15 40V18M25 40V24M35 40V8"/></svg><h3>Drei Stufen Qualität</h3><p>Gering, mittel oder hoch. Für weniger Daten wird das Video beim Schauen kleiner gerechnet.</p></li><li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="m30 30 12 12"/></svg><h3>Eine Suche für alles</h3><p>Filme, Serien, einzelne Folgen und Genres. Ein Tipp auf die Folge startet sie sofort.</p></li></ul></section>
+
+<section class="ab dunkel" id="schluss"><h2>Vorhang zu.</h2><p>Das Heimkino läuft schon. Es zeigt nur die eigene Sammlung und ist nicht öffentlich. Alle Filme, Serien und Bilder auf dieser Seite sind erfunden und hier im Browser gezeichnet.</p><div class="reihe"><a class="knopf" href="../../index.html#projekt-heimkino">Alle Projekte</a><a class="knopf hohl" href="#saal">Noch einen Film</a></div></section>
+</main>
+<footer>Privates Hobbyprojekt. Nichts, was du hier antippst, wird gespeichert oder verschickt.</footer>
+<script src="filme.js"></script><script src="seite.js"></script>
+</body></html>
